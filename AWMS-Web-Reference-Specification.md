@@ -41,7 +41,7 @@
 ```
 
 ## 제품 마스터 가져오기
-** GetItemMaster
+**Url**: GetItemMaster
 ### OUTPUT
 ```javascript
 [{
@@ -55,6 +55,7 @@
 },...]
 ```
 ## Location 마스터 가져오기
+**Url**: GetLocationMaster
 ### OUTPUT
 ```javascript
 [{
