@@ -64,6 +64,7 @@
   Description: "푸레이크 콘 4x1200g D FS"
 },...]
 ```
+
 ## Location 마스터 가져오기
 **Url**: GetLocationMaster
 ### OUTPUT
@@ -99,7 +100,7 @@
 
 ### OUTPUT
 #### 성공시
-```javsacript
+```javascript
 {
   IsSuccess: true, //bool, 성공여부
   ErrorMessage: null, //string, 에러메시지
@@ -128,6 +129,7 @@
   quantity: 12 //int, 입고수량
 }
 ```
+
 ### OUTPUT
 
 ## 출고지시서 가져오기
