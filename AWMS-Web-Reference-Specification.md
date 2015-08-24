@@ -62,13 +62,13 @@
   Code: "B-1B",
   WarehouseCode: "WH01",
   WarehouseName: "1창고",
-  LocationName: "B동 1층 2구역"
+  Name: "B동 1층 2구역"
 },{
   Code: "A-1A",
   WarehouseCode: "WH02",
   WarehouseName: "2창고",
-  LocationName: "A동 1층 1구역"
-}, ...]
+  Name: "A동 1층 1구역"
+},...]
 ```
 
 ## 입고등록(&입고취소)
