@@ -1,5 +1,5 @@
 * [Home](Home)
-+ [AWMS Web Reference Specification](AWMS Web Reference Specification)
+* [AWMS Web Reference Specification](AWMS Web Reference Specification)
  * [로그인](AWMS Web Reference Specification#로그인)
  * [제품 마스터 가져오기](AWMS Web Reference Specification#제품 마스터 가져오기)
  * [Location 마스터 가져오기](AWMS Web Reference Specification#Location 마스터 가져오기)
