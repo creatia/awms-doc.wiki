@@ -92,9 +92,10 @@
   quantity: 3, //int, 입고수량
   locationCode: "WH01-B-1A", //string, Location코드
   isForReturn: false, //bool, 입고취소인지 여부
-  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 [디바이스쿼리번호](기타 정보)
+  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 디바이스 쿼리 정보
 }
 ```
+* [디바이스쿼리번호](기타 정보)
 
 ### OUTPUT
 #### 성공시
