@@ -15,7 +15,7 @@
 {
   IsSuccess: true, //bool, 성공여부
   AuthKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301", //string, 인증키
-  ErrorCode: 0, //int, 에러코드
+  ErrorCode: -1, //int, 에러코드
   ErrorMessage: ""
 }
 ```
@@ -37,6 +37,16 @@
   AuthKey: null,
   ErrorCode: 2,
   ErrorMessage: "로그인에 실패하였습니다."
+}
+```
+
+#### 실패시(처리되지 않은 서버 오류)
+```javascript
+{
+  IsSuccess: false,
+  AuthKey: null,
+  ErrorCode: 99,
+  ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
 }
 ```
 
@@ -72,16 +82,16 @@
 ```
 
 ## 입고등록(&입고취소)
-**Url**: InsertReceiptItem
+**Url**: InsertGoodsReceiptItem
 ### INPUT
 ```javascript
 {
-  ItemCode: "820011200",
-  Expiration Date: 2015-08..., //DateTime, 유통기한
-  Quantity: 3, //int, 입고수량
-  LocationCode: "WH01-B-1A", //string, Location코드
-  DeviceQueryNumber: "", //string, 업로드시 중복체크 키로 사용될 디바이스쿼리번호
-  IsForReturn: false, //bool, 입고취소인지 여부
+  sku: "820011200", //string, 제품코드
+  expiration Date: 2015-08..., //Date, 유통기한
+  quantity: 3, //int, 입고수량
+  locationCode: "WH01-B-1A", //string, Location코드
+  isForReturn: false, //bool, 입고취소인지 여부
+  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 디바이스쿼리번호
 }
 ```
 (디바이스 쿼리번호는 디바이스ID, 업로드시간(millisec까지)로 구성하여 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.)
@@ -97,18 +107,27 @@
 }
 ```
 
-#### 실패시(재고 부족)
-해당 Location에 설정한 제품이 없거나, 삭제된 경우 아래 객체를 반환합니다.
-```javsacript
+#### 실패시(처리되지 않은 서버 오류)
+```javascript
 {
-  IsSuccess: false, //bool, 성공여부
-  ErrorMessage: "해당 Location의 재고가 부족합니다.", //string, 에러메시지
-  ErrorCode: 1, //int, 에러코드
+  IsSuccess: false,
+  ErrorCode: 99,
+  ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
 }
 ```
 
 ## 제품이동
+**Url**: InsertGoodsMovementItem
 ### INPUT
+```javascript
+{
+  sku: "820011200", //string, 제품코드
+  expirationDate: 2015-08-25 11:0..., //Date, 유통기한
+  fromLocationCode: "WH01-B-1B", //string, 출발Location코드
+  toLocationCode: "WH02-A-1A", //string, 도착Location코드
+  quantity: 12 //int, 입고수량
+}
+```
 ### OUTPUT
 
 ## 출고지시서 가져오기
