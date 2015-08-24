@@ -9,3 +9,4 @@
  * [Picking List 가져오기](AWMS Web Reference Specification#Picking List 가져오기)
  * [반품지시서 가져오기](AWMS Web Reference Specification#반품지시서 가져오기)
  * [반품지시 제품목록 가져오기](AWMS Web Reference Specification#반품지시 제품목록 가져오기)
+* [기타 정보](AWMS Web Reference Specification#기타 정보)
