@@ -1,4 +1,4 @@
-#AWMS Web Reference Specification
+# AWMS Web Reference Specification
 ## 로그인
 **Url**: Login
 ### Input
@@ -122,24 +122,115 @@
 ```javascript
 {
   sku: "820011200", //string, 제품코드
-  expirationDate: 2015-08-25 11:0..., //Date, 유통기한
+  expirationDate: 2015-08-25, //Date, 유통기한
   fromLocationCode: "WH01-B-1B", //string, 출발Location코드
   toLocationCode: "WH02-A-1A", //string, 도착Location코드
   quantity: 12, //int, 입고수량
-  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 [디바이스쿼리번호](기타 정보) 
+  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 [디바이스쿼리번호](기타 정보)
 }
 ```
 * [디바이스쿼리번호](기타 정보)
 
 ### OUTPUT
+#### 성공시
+```javascript
+{
+  IsSuccess: true, //bool, 성공여부
+  ErrorMessage: null, //string, 에러메시지
+  ErrorCode: -1, //int, 에러코드
+}
+```
+
+#### 실패시(재고없음)
+```javascript
+{
+  IsSuccess: false,
+  ErrorCode: 1,
+  ErrorMessage: "출고 Location에 해당 유통기한제품이 없습니다."
+}
+```
+
+#### 실패시(처리되지 않은 서버 오류)
+```javascript
+{
+  IsSuccess: false,
+  ErrorCode: 99,
+  ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
+}
+```
 
 ## 출고지시서 가져오기
-### INPUT
+**Url**: GetDeliveryOrder
 ### OUTPUT
+```javascript
+[{
+  Number: "8104951192",  //string, 지시서번호
+  CustomerGroupCode: "NS-MY", //string, 거래처그룹코드
+  CustomerGroupName: "농심-밀양", //string, 거래처그룹명
+  CustomerCode: "NS", //string, 거래처코드
+  CustomerName: "농심" //string, 거래처명
+},{
+  Number: "8104951192",  //string, 지시서번호
+  CustomerGroupCode: "NS-MY", //string, 거래처그룹코드
+  CustomerGroupName: "농심-밀양", //string, 거래처그룹명
+  CustomerCode: "NS", //string, 거래처코드
+  CustomerName: "농심" //string, 거래처명
+},...]
+```
 
 ## Picking List 가져오기
+**Url**: GetPickingList
 ### INPUT
+```javascript
+{
+  deliveryNumbers: ["8104951192", "8104951192", "8104951192", "8104951192",...] //List<string>, 배송번호목록
+}
+```
 ### OUTPUT
+#### 성공시
+```javascript
+{
+  IsSuccess: true,
+  ErrorCode: -1,
+  ErrorMessage: null
+  PickingList: [{
+    LocationCode: "WH01-B-1A",
+    LocationName: "B창고 1층 A구역",
+    SKU: "820011200",
+    LegacyCode: "FAD12004DO3",
+    Expiration Date: 2015-08-23, //Date, 유통기한
+    DeliveryNumber: "8104951192",  //string, 해당 DeliveryNumber
+  },{
+    LocationCode: "WH01-B-1A",
+    LocationName: "B창고 1층 A구역",
+    SKU: "820011200",
+    LegacyCode: "FAD12004DO3",
+    Expiration Date: 2015-08-23, //Date, 유통기한
+    DeliveryNumber: "8104951192",  //string, 해당 DeliveryNumber
+  },...]
+}
+```
+
+#### 실패시(존재하지 않는 배송번호 선택됨)
+```javascript
+{
+  IsSuccess: false,
+  ErrorCode: 1,
+  ErrorMessage: "존재하지 않는 배송번호가 선택되었습니다.",
+  PickingList: null
+}
+```
+
+#### 실패시(처리되지 않은 서버 오류)
+```javascript
+{
+  IsSuccess: false,
+  ErrorCode: 99,
+  ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요.",
+  PickingList: null
+}
+```
+
 
 ## 반품지시서 가져오기
 ### INPUT
