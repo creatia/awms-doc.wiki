@@ -95,8 +95,6 @@
   deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 디바이스쿼리번호
 }
 ```
-(디바이스 쿼리번호는 디바이스ID, 업로드시간(millisec까지)로 구성하여 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.)
-디바이스 쿼리번호가 중복된 경우, 새로업로드한 데이터로 대체한 후, 업로드 성공으로 반환합니다.
 
 ### OUTPUT
 #### 성공시
@@ -126,7 +124,9 @@
   expirationDate: 2015-08-25 11:0..., //Date, 유통기한
   fromLocationCode: "WH01-B-1B", //string, 출발Location코드
   toLocationCode: "WH02-A-1A", //string, 도착Location코드
-  quantity: 12 //int, 입고수량
+  quantity: 12, //int, 입고수량
+  deviceQueryNumber: "" //string, 업로드시 중복체크 키로 사용될 디바이스쿼리번호
+  
 }
 ```
 
@@ -147,3 +147,8 @@
 ## 반품지시 제품목록 가져오기
 ### INPUT
 ### OUTPUT
+
+# 기타 정보
+## 각 입력값의 "deviceQueryNumber"
+(디바이스 쿼리번호는 디바이스ID, 업로드시간(millisec까지)로 구성하여 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.)
+디바이스 쿼리번호가 중복된 경우, 새로업로드한 데이터로 대체한 후, 업로드 성공으로 반환합니다.
