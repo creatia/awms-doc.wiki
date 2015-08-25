@@ -268,3 +268,12 @@
 ## 각 입력값의 "deviceQueryNumber"
 (디바이스 쿼리번호는 디바이스ID, 업로드시간(millisec까지)로 구성하여 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.)
 디바이스 쿼리번호가 중복된 경우, 새로업로드한 데이터로 대체한 후, 업로드 성공으로 반환합니다.
+
+## 인증실패 메시지
+```javascript
+{
+  IsSuccess: false,
+  ErrorCode: 98,
+  ErrorMessage: "사용자 인증에 실패하였습니다."
+}
+```
