@@ -52,6 +52,13 @@
 
 ## 제품 마스터 가져오기
 **Url**: GetItemMaster
+### Input
+```javascript
+{
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301"
+}
+```
+
 ### Output
 ```javascript
 [{
@@ -67,6 +74,13 @@
 
 ## Location 마스터 가져오기
 **Url**: GetLocationMaster
+### Input
+```javascript
+{
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301"
+}
+```
+
 ### Output
 ```javascript
 [{
@@ -87,6 +101,7 @@
 ### Input
 ```javascript
 {
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301",
   sku: "820011200", //string, 제품코드
   expiration Date: 2015-08..., //Date, 유통기한
   quantity: 3, //int, 입고수량
@@ -121,6 +136,7 @@
 ### Input
 ```javascript
 {
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301",
   sku: "820011200", //string, 제품코드
   expirationDate: 2015-08-25, //Date, 유통기한
   fromLocationCode: "WH01-B-1B", //string, 출발Location코드
@@ -161,6 +177,13 @@
 
 ## 출고지시서 가져오기
 **Url**: GetDeliveryOrder
+### Input
+```javascript
+{
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301"
+}
+```
+
 ### Output
 ```javascript
 [{
@@ -183,6 +206,7 @@
 ### Input
 ```javascript
 {
+  authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301",
   deliveryNumbers: ["8104951192", "8104951192", "8104951192", "8104951192",...] //List<string>, 배송번호목록
 }
 ```
