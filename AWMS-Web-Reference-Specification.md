@@ -112,8 +112,7 @@
 ```javascript
 {
   authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301",
-  sku: "820011200", //string, 제품코드
-  expiration Date: 2015-08..., //Date, 유통기한
+  barcode: "820011200150401A20050", //string, Pallet바코드
   quantity: 3, //int, 입고수량
   locationCode: "WH01-B-1A", //string, Location코드
   isForReturn: false, //bool, 입고취소인지 여부
@@ -134,25 +133,13 @@
 }
 ```
 
-#### 실패시(처리되지 않은 서버 오류)
-```javascript
-{
-  Header: {
-    IsSuccess: false,
-    ErrorCode: 99,
-    ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
-  }
-}
-```
-
 ## 제품이동
 **Url**: InsertGoodsMovementItem
 ### Input
 ```javascript
 {
   authKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301",
-  sku: "820011200", //string, 제품코드
-  expirationDate: 2015-08-25, //Date, 유통기한
+  barcode: "820011200150401A20050", //string, Pallet 바코드
   fromLocationCode: "WH01-B-1B", //string, 출발Location코드
   toLocationCode: "WH02-A-1A", //string, 도착Location코드
   quantity: 12, //int, 입고수량
@@ -238,16 +225,12 @@
   PickingList: [{
     LocationCode: "WH01-B-1A",
     LocationName: "B창고 1층 A구역",
-    SKU: "820011200",
-    LegacyCode: "FAD12004DO3",
-    Expiration Date: 2015-08-23, //Date, 유통기한
+    Barcode: "820011200150401A20050",
     DeliveryNumber: "8104951192",  //string, 해당 DeliveryNumber
   },{
     LocationCode: "WH01-B-1A",
     LocationName: "B창고 1층 A구역",
-    SKU: "820011200",
-    LegacyCode: "FAD12004DO3",
-    Expiration Date: 2015-08-23, //Date, 유통기한
+    Barcode: "820011200150401A20050",
     DeliveryNumber: "8104951192",  //string, 해당 DeliveryNumber
   },...]
 }
