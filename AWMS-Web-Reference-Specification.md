@@ -4,6 +4,7 @@
 ### Input
 ```javascript
 {
+  deviceId: "", //string, 장치ID
   userId: "admin",  //string, 로그인 아이디
   password: "1234"  //string, 패스워드
 }
@@ -15,10 +16,9 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
-  },
-  AuthKey: "3F2504E0-4F89-11D3-9A0C0305E82C3301", //string, 인증키
+  }
 }
 ```
 
@@ -60,7 +60,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   Items: [{
@@ -89,7 +89,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   Locations: [{
@@ -127,7 +127,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   }
 }
@@ -155,7 +155,7 @@
   Header: {
     IsSuccess: true, //bool, 성공여부
     ErrorMessage: null, //string, 에러메시지
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
   }
 }
 ```
@@ -185,7 +185,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   Orders: [{
@@ -219,7 +219,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   PickingList: [{
@@ -241,7 +241,7 @@
 {
   Header: {
     IsSuccess: false,
-   ErrorCode: 1,
+    ErrorCode: 1,
     ErrorMessage: "존재하지 않는 배송번호가 선택되었습니다.",
   },
   PickingList: null
@@ -262,7 +262,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   Orders: [{
@@ -296,7 +296,7 @@
 {
   Header: {
     IsSuccess: true, //bool, 성공여부
-    ErrorCode: -1, //int, 에러코드
+    ErrorCode: 0, //int, 에러코드
     ErrorMessage: ""
   },
   Items: [{
