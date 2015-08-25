@@ -52,7 +52,7 @@
 
 ## 제품 마스터 가져오기
 **Url**: GetItemMaster
-### OUTPUT
+### Output
 ```javascript
 [{
   SKU: "820011200",
@@ -67,7 +67,7 @@
 
 ## Location 마스터 가져오기
 **Url**: GetLocationMaster
-### OUTPUT
+### Output
 ```javascript
 [{
   Code: "WH01-B-1B",
@@ -84,7 +84,7 @@
 
 ## 입고등록(&입고취소)
 **Url**: InsertGoodsReceiptItem
-### INPUT
+### Input
 ```javascript
 {
   sku: "820011200", //string, 제품코드
@@ -97,7 +97,7 @@
 ```
 * [디바이스쿼리번호](기타 정보)
 
-### OUTPUT
+### Output
 #### 성공시
 ```javascript
 {
@@ -118,7 +118,7 @@
 
 ## 제품이동
 **Url**: InsertGoodsMovementItem
-### INPUT
+### Input
 ```javascript
 {
   sku: "820011200", //string, 제품코드
@@ -131,7 +131,7 @@
 ```
 * [디바이스쿼리번호](기타 정보)
 
-### OUTPUT
+### Output
 #### 성공시
 ```javascript
 {
@@ -161,7 +161,7 @@
 
 ## 출고지시서 가져오기
 **Url**: GetDeliveryOrder
-### OUTPUT
+### Output
 ```javascript
 [{
   Number: "8104951192",  //string, 지시서번호
@@ -180,13 +180,13 @@
 
 ## Picking List 가져오기
 **Url**: GetPickingList
-### INPUT
+### Input
 ```javascript
 {
   deliveryNumbers: ["8104951192", "8104951192", "8104951192", "8104951192",...] //List<string>, 배송번호목록
 }
 ```
-### OUTPUT
+### Output
 #### 성공시
 ```javascript
 {
@@ -233,12 +233,12 @@
 
 
 ## 반품지시서 가져오기
-### INPUT
-### OUTPUT
+### Input
+### Output
 
 ## 반품지시 제품목록 가져오기
-### INPUT
-### OUTPUT
+### Input
+### Output
 
 # 기타 정보
 ## 각 입력값의 "deviceQueryNumber"
