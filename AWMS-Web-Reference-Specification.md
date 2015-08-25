@@ -342,24 +342,29 @@
 
 # 기타 정보
 ## 각 입력값의 "deviceQueryNumber"
-(디바이스 쿼리번호는 디바이스ID, 업로드시간(millisec까지)로 구성하여 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.)
+디바이스 쿼리번호는 각 Row별로 절대 중복되지 않게 구성하는것이 중요합니다.
+예를들어, 한장비에서 동시에 UPLOAD할 수는 없으므로, 디바이스ID, 업로드시간(millisec까지)로 구성하는 방법이 있습니다.
 디바이스 쿼리번호가 중복된 경우, 새로업로드한 데이터로 대체한 후, 업로드 성공으로 반환합니다.
 
-## 인증실패 메시지
+## 인증실패의 경우 헤더
 ```javascript
 {
-  IsSuccess: false,
-  ErrorCode: 98,
-  ErrorMessage: "사용자 인증에 실패하였습니다."
+  Header: {
+    IsSuccess: false,
+    ErrorCode: 98,
+    ErrorMessage: "사용자 인증에 실패하였습니다."
+  },
+  ...
 }
 ```
-
-
-#### 실패시(처리되지 않은 서버 오류)
+## 처리되지 않은 서버 오류로 실패된 경우 헤더
 ```javascript
 {
-  IsSuccess: false,
-  ErrorCode: 99,
-  ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
+  Header: {
+    IsSuccess: false,
+    ErrorCode: 99,
+    ErrorMessage: "서버 오류가 발생하였습니다. 관리자에게 문의하세요."
+  },
+  ...
 }
 ```
